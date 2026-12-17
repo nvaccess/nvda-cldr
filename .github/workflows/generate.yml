@@ -19,26 +19,26 @@ jobs:
       COMMIT_FORMAT: "Generated from %h%n%nCommit message:%n%s%n%b"
     strategy:
       matrix:
-        python-version: [ 3.13 ]
+        python-version: [ 3.15 ]
     steps:
     - name: Current dir
       run: |
         pwd
         ls -Al
     - name: Checkout nvda-cldr data
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
       with:
         repository: nvaccess/nvda-cldr
         path: data
         submodules: true
     - name: Checkout gen branch into separate folder
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
       with:
         repository: nvaccess/nvda-cldr
         path: gen
         ref: main-out
     - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v7
       with:
         python-version: ${{ matrix.python-version }}
         architecture: x64
